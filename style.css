@@ -1,0 +1,138 @@
+/* GEOFORCE — understated academic typography, responsive static site.
+   Latin Modern webfonts from the public latin-modern-web repository.
+   The system fallback remains usable without a network connection. */
+@font-face {
+  font-family: 'Latin Modern Web';
+  src: local('LMRoman10-Regular'), local('LM Roman 10 Regular'), url('https://cdn.jsdelivr.net/gh/sugina-dev/latin-modern-web@1.0.1/font/lmroman-regular-webfont.woff') format('woff');
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: 'Latin Modern Web';
+  src: local('LMRoman10-Bold'), local('LM Roman 10 Bold'), url('https://cdn.jsdelivr.net/gh/sugina-dev/latin-modern-web@1.0.1/font/lmroman-bold-webfont.woff') format('woff');
+  font-style: normal; font-weight: 700; font-display: swap;
+}
+@font-face {
+  font-family: 'Latin Modern Web';
+  src: local('LMRoman10-Italic'), local('LM Roman 10 Italic'), url('https://cdn.jsdelivr.net/gh/sugina-dev/latin-modern-web@1.0.1/font/lmroman-italic-webfont.woff') format('woff');
+  font-style: italic; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: 'Latin Modern Web';
+  src: local('LMRoman10-BoldItalic'), local('LM Roman 10 Bold Italic'), url('https://cdn.jsdelivr.net/gh/sugina-dev/latin-modern-web@1.0.1/font/lmroman-bolditalic-webfont.woff') format('woff');
+  font-style: italic; font-weight: 700; font-display: swap;
+}
+/* Single-page GEOFORCE. No framework, decorative graphics, or animation. */
+:root {
+  --ink: #29272a;
+  --muted: #625e63;
+  --accent: #4e2a84;
+  --line: #dedbe0;
+  --serif: 'Latin Modern Web', 'Latin Modern Roman', 'Computer Modern', 'New York', Georgia, serif;
+  --header-height: 110px;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--header-height) + 23px); }
+body { margin: 0; color: var(--ink); background: #fff; font: 18px/1.58 var(--serif); }
+.site { max-width: 1000px; padding: 0 48px; margin: auto; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .15em; text-decoration-color: #9d8db4; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+[hidden] { display: none !important; }
+img { max-width: 100%; height: auto; }
+.site-header { position: sticky; top: 0; z-index: 5; background: #fff; padding-top: 25px; }
+.masthead { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; padding-bottom: 12px; }
+.wordmark { color: var(--ink); font-size: 20px; letter-spacing: .10em; text-decoration: none; }
+.institution { color: var(--muted); font-size: 16px; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 28px; padding: 10px 0 11px; border-block: 1px solid var(--line); font-size: 16px; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a[aria-current='location'], nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .28em; text-decoration-color: currentColor; }
+main { padding: 0 0 48px; }
+h1,h2,h3,h4 { font-family: var(--serif); color: var(--ink); line-height: 1.25; font-weight: 400; margin: 0; }
+h1 { font-size: clamp(32px,5vw,46px); margin-bottom: 9px; letter-spacing: -.025em; }
+h2 { font-size: 31px; letter-spacing: -.018em; }
+h3 { font-size: 23px; margin: 0 0 10px; }
+h4 { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
+p { margin: 0 0 12px; }
+p:last-child { margin-bottom: 0; }
+.small,.muted { color: var(--muted); font-size: 16px; }
+.home-section { padding: 51px 0 48px; }
+.group-subtitle { font-size: clamp(20px,2.8vw,25px); color: var(--muted); line-height: 1.42; margin-bottom: 27px; }
+.research-summary { max-width: 805px; }
+.home-affiliation { font-size: 16px; color: var(--muted); line-height: 1.6; margin-top: 25px; }
+.page-section { border-top: 1px solid var(--line); padding: 37px 0 44px; }
+.section-title { margin: 0 0 22px; }
+.page-intro { color: var(--muted); max-width: 805px; margin-bottom: 26px; }
+
+
+
+
+.group-subsection { margin: 28px 0 34px; }
+.group-subsection > h3 { color: var(--muted); font-size: 21px; margin-bottom: 18px; }
+.member { display: flex; align-items: flex-start; gap: 18px; margin: 0; }
+.member > div:last-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.member p { margin: 4px 0; font-size: 17px; line-height: 1.5; }
+.member p.small { font-size: 15px; }
+.portrait { flex: 0 0 106px; width: 106px; aspect-ratio: 4/5; position: relative; background: #f7f6f5; overflow: hidden; }
+.principal-investigator .portrait { flex-basis: 132px; width: 132px; }
+.portrait img { display: block; width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: center 25%; }
+.photo-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; border: 1px solid var(--line); color: #797579; font-size: 13px; padding: 6px; }
+.members-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 32px; }
+.alumni .portrait { flex-basis: 78px; width: 78px; }
+.alumni .member p { font-size: 16px; }
+.alumni .member p.small { font-size: 15px; }
+.pub-list { margin: 0; padding: 0; list-style: none; }
+.pub-list li { padding-left: 1.3em; text-indent: -1.3em; margin: 0 0 16px; line-height: 1.55; }
+.paper-title { font-weight: 400; text-decoration: none; color: var(--ink); }
+.paper-title:hover { color: var(--accent); text-decoration: underline; }
+.pub-links { font-size: 15px; color: var(--muted); white-space: normal; }
+.year { color: var(--muted); font-size: 23px; margin: 28px 0 14px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 27px 25px; }
+.gallery figure { margin: 0; }
+.gallery-photo { width: 100%; aspect-ratio: 4/3; background: #f7f6f5; overflow: hidden; }
+.gallery-photo .full-photo { display: block; width: 100%; height: 100%; }
+.gallery-photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.gallery figcaption { font-size: 16px; line-height: 1.4; padding-top: 8px; color: var(--ink); }
+.photo-date { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.join-subsection { margin-top: 25px; max-width: 805px; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px 45px; }
+.contact-grid h3 { font-size: 20px; }
+.contact-details { color: var(--muted); overflow-wrap: anywhere; }
+.contact-details address { font-style: normal; margin-bottom: 12px; }
+footer { display: flex; justify-content: space-between; gap: 15px; border-top: 1px solid var(--line); padding: 15px 0 30px; font-size: 15px; color: var(--muted); }
+.skip { position: fixed; left: 12px; top: -100px; background: white; padding: 8px; z-index: 10; }
+.skip:focus { top: 8px; }
+@media(max-width:760px) {
+  .site { padding: 0 24px; }
+  .site-header { padding-top: 17px; }
+  .masthead { gap: 8px; padding-bottom: 9px; }
+  .wordmark { font-size: 18px; }
+  .institution { font-size: 14px; }
+  nav { gap: 5px 18px; font-size: 16px; padding: 8px 0; }
+  .home-section { padding: 32px 0 36px; }
+  .page-section { padding: 30px 0 35px; }
+  .group-subtitle { margin-bottom: 20px; }
+
+
+  .members-grid, .contact-grid { grid-template-columns: 1fr; }
+  .members-grid { gap: 24px; }
+  .member { gap: 15px; }
+  .portrait { flex-basis: 92px; width: 92px; }
+  .principal-investigator .portrait { flex-basis: 106px; width: 106px; }
+  .alumni .portrait { flex-basis: 74px; width: 74px; }
+  .gallery { grid-template-columns: 1fr; gap: 23px; }
+}
+@media(max-width:370px) {
+  .site { padding: 0 17px; }
+  .masthead { flex-wrap: wrap; }
+  .portrait { flex-basis: 75px; width: 75px; }
+  .principal-investigator .portrait { flex-basis: 90px; width: 90px; }
+  .alumni .portrait { flex-basis: 66px; width: 66px; }
+  .photo-placeholder { font-size: 11px; }
+}
+@media print {
+  .site { max-width: none; padding: 0; }
+  .site-header { position: static; padding-top: 0; }
+  nav,.skip,footer { display: none; }
+  a { color: #000; }
+  .pub-list li,.member,.gallery figure { break-inside: avoid; }
+}
